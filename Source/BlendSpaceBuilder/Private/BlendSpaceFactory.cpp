@@ -9,6 +9,7 @@
 #include "Animation/Skeleton.h"
 #include "AssetRegistry/AssetRegistryModule.h"
 #include "AssetToolsModule.h"
+#include "BlendSpaceController.h"
 #include "IAssetTools.h"
 #include "UObject/Package.h"
 #include "UObject/SavePackage.h"
@@ -651,7 +652,7 @@ void FBlendSpaceFactory::AddSampleToBlendSpace(UBlendSpace* BlendSpace, UAnimSeq
 	}
 
 	BlendSpace->Modify();
-	BlendSpace->AddSample(Animation, Position);
+	UBlendSpaceController::Get(BlendSpace)->AddAnimationSample(Animation, Position, false);
 }
 
 void FBlendSpaceFactory::SaveBuildConfigAsMetadata(UBlendSpace* BlendSpace, const FBlendSpaceBuildConfig& Config)
